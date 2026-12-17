@@ -1,0 +1,462 @@
+﻿USE [master]
+GO
+/****** Объект:  Database [UP02Bikes]    Дата создания скрипта: 17.12.2026 3:20:01 ******/ 
+CREATE DATABASE [UP02Bikes]
+ CONTAINMENT = NONE
+ ON  PRIMARY 
+( NAME = N'UP02Bikes', FILENAME = N'C:\Users\ARINA\UP02Bikes.mdf' , SIZE = 8192KB , MAXSIZE = UNLIMITED, FILEGROWTH = 65536KB )
+ LOG ON 
+( NAME = N'UP02Bikes_log', FILENAME = N'C:\Users\ARINA\UP02Bikes_log.ldf' , SIZE = 8192KB , MAXSIZE = 2048GB , FILEGROWTH = 65536KB )
+ COLLATE SQL_Latin1_General_CP1_CI_AS
+ WITH CATALOG_COLLATION = DATABASE_DEFAULT, LEDGER = OFF
+GO
+IF (1 = FULLTEXTSERVICEPROPERTY('IsFullTextInstalled'))
+begin
+EXEC [UP02Bikes].[dbo].[sp_fulltext_database] @action = 'enable'
+end
+GO
+ALTER DATABASE [UP02Bikes] SET ANSI_NULL_DEFAULT OFF
+GO
+ALTER DATABASE [UP02Bikes] SET ANSI_NULLS OFF
+GO
+ALTER DATABASE [UP02Bikes] SET ANSI_PADDING OFF
+GO
+ALTER DATABASE [UP02Bikes] SET ANSI_WARNINGS OFF
+GO
+ALTER DATABASE [UP02Bikes] SET ARITHABORT OFF
+GO
+ALTER DATABASE [UP02Bikes] SET AUTO_CLOSE ON
+GO
+ALTER DATABASE [UP02Bikes] SET AUTO_SHRINK OFF
+GO
+ALTER DATABASE [UP02Bikes] SET AUTO_UPDATE_STATISTICS ON
+GO
+ALTER DATABASE [UP02Bikes] SET CURSOR_CLOSE_ON_COMMIT OFF
+GO
+ALTER DATABASE [UP02Bikes] SET CURSOR_DEFAULT  GLOBAL
+GO
+ALTER DATABASE [UP02Bikes] SET CONCAT_NULL_YIELDS_NULL OFF
+GO
+ALTER DATABASE [UP02Bikes] SET NUMERIC_ROUNDABORT OFF
+GO
+ALTER DATABASE [UP02Bikes] SET QUOTED_IDENTIFIER OFF
+GO
+ALTER DATABASE [UP02Bikes] SET RECURSIVE_TRIGGERS OFF
+GO
+ALTER DATABASE [UP02Bikes] SET  ENABLE_BROKER
+GO
+ALTER DATABASE [UP02Bikes] SET AUTO_UPDATE_STATISTICS_ASYNC OFF
+GO
+ALTER DATABASE [UP02Bikes] SET DATE_CORRELATION_OPTIMIZATION OFF
+GO
+ALTER DATABASE [UP02Bikes] SET TRUSTWORTHY OFF
+GO
+ALTER DATABASE [UP02Bikes] SET ALLOW_SNAPSHOT_ISOLATION OFF
+GO
+ALTER DATABASE [UP02Bikes] SET PARAMETERIZATION SIMPLE
+GO
+ALTER DATABASE [UP02Bikes] SET READ_COMMITTED_SNAPSHOT OFF
+GO
+ALTER DATABASE [UP02Bikes] SET HONOR_BROKER_PRIORITY OFF
+GO
+ALTER DATABASE [UP02Bikes] SET RECOVERY SIMPLE
+GO
+ALTER DATABASE [UP02Bikes] SET  MULTI_USER
+GO
+ALTER DATABASE [UP02Bikes] SET PAGE_VERIFY CHECKSUM
+GO
+ALTER DATABASE [UP02Bikes] SET DB_CHAINING OFF
+GO
+ALTER DATABASE [UP02Bikes] SET FILESTREAM( NON_TRANSACTED_ACCESS = OFF )
+GO
+ALTER DATABASE [UP02Bikes] SET TARGET_RECOVERY_TIME = 60 SECONDS
+GO
+ALTER DATABASE [UP02Bikes] SET DELAYED_DURABILITY = DISABLED
+GO
+ALTER DATABASE [UP02Bikes] SET OPTIMIZED_LOCKING = OFF
+GO
+ALTER DATABASE [UP02Bikes] SET ACCELERATED_DATABASE_RECOVERY = OFF
+GO
+ALTER DATABASE [UP02Bikes] SET QUERY_STORE = ON
+GO
+ALTER DATABASE [UP02Bikes] SET QUERY_STORE (OPERATION_MODE = READ_WRITE, CLEANUP_POLICY = (STALE_QUERY_THRESHOLD_DAYS = 30), DATA_FLUSH_INTERVAL_SECONDS = 900, INTERVAL_LENGTH_MINUTES = 60, MAX_STORAGE_SIZE_MB = 1000, QUERY_CAPTURE_MODE = AUTO, SIZE_BASED_CLEANUP_MODE = AUTO, MAX_PLANS_PER_QUERY = 200, WAIT_STATS_CAPTURE_MODE = ON)
+GO
+ALTER DATABASE [UP02Bikes] SET  READ_WRITE
+GO
+USE [UP02Bikes]
+GO
+/****** Объект:  Table [dbo].[Roles]    Дата создания скрипта: 17.12.2026 3:20:03 ******/ 
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Roles](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[Name] [nvarchar](300) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY],
+UNIQUE NONCLUSTERED 
+(
+	[Name] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Объект:  Table [dbo].[Users]    Дата создания скрипта: 17.12.2026 3:20:03 ******/ 
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Users](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[RoleId] [int] NOT NULL,
+	[FullName] [nvarchar](150) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+	[Login] [nvarchar](150) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+	[Salt] [char](32) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+	[Digest] [char](64) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY],
+UNIQUE NONCLUSTERED 
+(
+	[Login] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Объект:  Table [dbo].[Points]    Дата создания скрипта: 17.12.2026 3:20:03 ******/ 
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Points](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[Name] [nvarchar](300) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY],
+UNIQUE NONCLUSTERED 
+(
+	[Name] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Объект:  Table [dbo].[Makers]    Дата создания скрипта: 17.12.2026 3:20:03 ******/ 
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Makers](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[Name] [nvarchar](300) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY],
+UNIQUE NONCLUSTERED 
+(
+	[Name] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Объект:  Table [dbo].[Suppliers]    Дата создания скрипта: 17.12.2026 3:20:03 ******/ 
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Suppliers](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[Name] [nvarchar](300) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY],
+UNIQUE NONCLUSTERED 
+(
+	[Name] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Объект:  Table [dbo].[Categories]    Дата создания скрипта: 17.12.2026 3:20:04 ******/ 
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Categories](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[Name] [nvarchar](300) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY],
+UNIQUE NONCLUSTERED 
+(
+	[Name] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Объект:  Table [dbo].[Products]    Дата создания скрипта: 17.12.2026 3:20:06 ******/ 
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Products](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[Sku] [nvarchar](40) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+	[Name] [nvarchar](500) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+	[Unit] [nvarchar](30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+	[Price] [decimal](12, 2) NOT NULL,
+	[SupplierId] [int] NOT NULL,
+	[MakerId] [int] NOT NULL,
+	[CategoryId] [int] NOT NULL,
+	[Discount] [int] NOT NULL,
+	[Stock] [int] NOT NULL,
+	[Description] [nvarchar](max) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+	[Photo] [nvarchar](255) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY],
+UNIQUE NONCLUSTERED 
+(
+	[Sku] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Объект:  Table [dbo].[Statuses]    Дата создания скрипта: 17.12.2026 3:20:06 ******/ 
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Statuses](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[Name] [nvarchar](300) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY],
+UNIQUE NONCLUSTERED 
+(
+	[Name] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Объект:  Table [dbo].[Orders]    Дата создания скрипта: 17.12.2026 3:20:06 ******/ 
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Orders](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[UserId] [int] NOT NULL,
+	[PointId] [int] NOT NULL,
+	[Placed] [date] NOT NULL,
+	[Delivery] [date] NOT NULL,
+	[Code] [int] NOT NULL,
+	[StatusId] [int] NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Объект:  Table [dbo].[Items]    Дата создания скрипта: 17.12.2026 3:20:08 ******/ 
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Items](
+	[OrderId] [int] NOT NULL,
+	[ProductId] [int] NOT NULL,
+	[Quantity] [int] NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[OrderId] ASC,
+	[ProductId] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+SET IDENTITY_INSERT [dbo].[Roles] ON
+INSERT [dbo].[Roles] ([Id], [Name]) VALUES (1, N'Администратор')
+INSERT [dbo].[Roles] ([Id], [Name]) VALUES (3, N'Клиент')
+INSERT [dbo].[Roles] ([Id], [Name]) VALUES (2, N'Менеджер')
+SET IDENTITY_INSERT [dbo].[Roles] OFF
+GO
+SET IDENTITY_INSERT [dbo].[Users] ON
+INSERT [dbo].[Users] ([Id], [RoleId], [FullName], [Login], [Salt], [Digest]) VALUES (1, 1, N'Никифорова Весения Николаевна', N'94d5ous@gmail.com', N'2151e52772bed47fdb69f81da4d17e37', N'0ac38fcdd71ebda25477ad3e12552fe2cad92bd05e3ee07e1782092dfe7effe2')
+INSERT [dbo].[Users] ([Id], [RoleId], [FullName], [Login], [Salt], [Digest]) VALUES (2, 1, N'Сазонов Руслан Германович', N'uth4iz@mail.com', N'38de88d5046abc431137ffb4bdd1cc6d', N'61037323779ac3dab2ea17cb8072f7d2625e3f7b85a692cffc066a0cf1ebdef6')
+INSERT [dbo].[Users] ([Id], [RoleId], [FullName], [Login], [Salt], [Digest]) VALUES (3, 1, N'Одинцов Серафим Артёмович', N'5d4zbu@tutanota.com', N'a5e8733238f46b9b9b855383858ee860', N'd2283b911cc43870423a39051f172936e35ee89e0cb811fb00267e1aa7e4d9bb')
+INSERT [dbo].[Users] ([Id], [RoleId], [FullName], [Login], [Salt], [Digest]) VALUES (4, 2, N'Ситдикова Елена Анатольевна', N'ptec8ym@yahoo.com', N'9430815ef00e56dda45f717c150ec09b', N'6b804cd1c7d165faedfcd0e06221e8bbed76b56ad2e0f17ce1a402c20c705241')
+INSERT [dbo].[Users] ([Id], [RoleId], [FullName], [Login], [Salt], [Digest]) VALUES (5, 2, N'Ворсин Петр Евгеньевич', N'1qz4kw@mail.com', N'343c6ecc970a3793dd1a02e5582b1499', N'05ac1f7b6c6b1d1307f67c700ce0f4b1d7d01c8faf8c396766d204bc78c8d216')
+INSERT [dbo].[Users] ([Id], [RoleId], [FullName], [Login], [Salt], [Digest]) VALUES (6, 2, N'Старикова Елена Павловна', N'4np6se@mail.com', N'a1437bcb831de944f4c0597ed64b0042', N'7729a8e5dc18fd8e7db424377d56c1d4c6775f08d2e7fceccf3b0d77dd76f905')
+INSERT [dbo].[Users] ([Id], [RoleId], [FullName], [Login], [Salt], [Digest]) VALUES (7, 3, N'Никифорова Анна Семеновна', N'yzls62@outlook.com', N'0331ee85af9e317966c38caf2875caf4', N'3c82f9c141b036b978fe500647b97915c0c90bc1f67750c821b0a95b46eaf956')
+INSERT [dbo].[Users] ([Id], [RoleId], [FullName], [Login], [Salt], [Digest]) VALUES (8, 3, N'Стелина Евгения Петровна', N'1diph5e@tutanota.com', N'd6c37b6fe04951852e09f05e3b48c62c', N'125e3c31c5d50004f579dbbe98bf194346254e028bbedf3b183b1f5fc1d720db')
+INSERT [dbo].[Users] ([Id], [RoleId], [FullName], [Login], [Salt], [Digest]) VALUES (9, 3, N'Михайлюк Анна Вячеславовна', N'tjde7c@yahoo.com', N'7a54f3c3dcd062fbbdbb411f9524935c', N'9d3fe924f2c02f1cbc54b730ab633e1a7c2fb280596f5da6b1fd8a15f4a95c7b')
+INSERT [dbo].[Users] ([Id], [RoleId], [FullName], [Login], [Salt], [Digest]) VALUES (10, 3, N'Степанов Михаил Артёмович', N'wpmrc3do@tutanota.com', N'ad6319f50badffb3521f40de7e8f2671', N'd471b8426154bc978a16192ee79bbf64ad980ae5aee6fd9c163eda30ce822d05')
+SET IDENTITY_INSERT [dbo].[Users] OFF
+GO
+SET IDENTITY_INSERT [dbo].[Points] ON
+INSERT [dbo].[Points] ([Id], [Name]) VALUES (2, N'125061, г. Лесной, ул. Подгорная, 8')
+INSERT [dbo].[Points] ([Id], [Name]) VALUES (29, N'125703, г. Лесной, ул. Партизанская, 49')
+INSERT [dbo].[Points] ([Id], [Name]) VALUES (28, N'125837, г. Лесной, ул. Шоссейная, 40')
+INSERT [dbo].[Points] ([Id], [Name]) VALUES (36, N'190949, г. Лесной, ул. Мичурина, 26')
+INSERT [dbo].[Points] ([Id], [Name]) VALUES (24, N'344288, г. Лесной, ул. Чехова, 1')
+INSERT [dbo].[Points] ([Id], [Name]) VALUES (16, N'394060, г.Лесной, ул. Фрунзе, 43')
+INSERT [dbo].[Points] ([Id], [Name]) VALUES (26, N'394242, г. Лесной, ул. Коммунистическая, 43')
+INSERT [dbo].[Points] ([Id], [Name]) VALUES (21, N'394782, г. Лесной, ул. Чехова, 3')
+INSERT [dbo].[Points] ([Id], [Name]) VALUES (4, N'400562, г. Лесной, ул. Зеленая, 32')
+INSERT [dbo].[Points] ([Id], [Name]) VALUES (11, N'410172, г. Лесной, ул. Северная, 13')
+INSERT [dbo].[Points] ([Id], [Name]) VALUES (6, N'410542, г. Лесной, ул. Светлая, 46')
+INSERT [dbo].[Points] ([Id], [Name]) VALUES (17, N'410661, г. Лесной, ул. Школьная, 50')
+INSERT [dbo].[Points] ([Id], [Name]) VALUES (1, N'420151, г. Лесной, ул. Вишневая, 32')
+INSERT [dbo].[Points] ([Id], [Name]) VALUES (32, N'426030, г. Лесной, ул. Маяковского, 44')
+INSERT [dbo].[Points] ([Id], [Name]) VALUES (8, N'443890, г. Лесной, ул. Коммунистическая, 1')
+INSERT [dbo].[Points] ([Id], [Name]) VALUES (33, N'450375, г. Лесной ул. Клубная, 44')
+INSERT [dbo].[Points] ([Id], [Name]) VALUES (23, N'450558, г. Лесной, ул. Набережная, 30')
+INSERT [dbo].[Points] ([Id], [Name]) VALUES (20, N'450983, г.Лесной, ул. Комсомольская, 26')
+INSERT [dbo].[Points] ([Id], [Name]) VALUES (13, N'454311, г.Лесной, ул. Новая, 19')
+INSERT [dbo].[Points] ([Id], [Name]) VALUES (22, N'603002, г. Лесной, ул. Дзержинского, 28')
+INSERT [dbo].[Points] ([Id], [Name]) VALUES (15, N'603036, г. Лесной, ул. Садовая, 4')
+INSERT [dbo].[Points] ([Id], [Name]) VALUES (9, N'603379, г. Лесной, ул. Спортивная, 46')
+INSERT [dbo].[Points] ([Id], [Name]) VALUES (10, N'603721, г. Лесной, ул. Гоголя, 41')
+INSERT [dbo].[Points] ([Id], [Name]) VALUES (25, N'614164, г.Лесной,  ул. Степная, 30')
+INSERT [dbo].[Points] ([Id], [Name]) VALUES (5, N'614510, г. Лесной, ул. Маяковского, 47')
+INSERT [dbo].[Points] ([Id], [Name]) VALUES (12, N'614611, г. Лесной, ул. Молодежная, 50')
+INSERT [dbo].[Points] ([Id], [Name]) VALUES (31, N'614753, г. Лесной, ул. Полевая, 35')
+INSERT [dbo].[Points] ([Id], [Name]) VALUES (7, N'620839, г. Лесной, ул. Цветочная, 8')
+INSERT [dbo].[Points] ([Id], [Name]) VALUES (30, N'625283, г. Лесной, ул. Победы, 46')
+INSERT [dbo].[Points] ([Id], [Name]) VALUES (34, N'625560, г. Лесной, ул. Некрасова, 12')
+INSERT [dbo].[Points] ([Id], [Name]) VALUES (18, N'625590, г. Лесной, ул. Коммунистическая, 20')
+INSERT [dbo].[Points] ([Id], [Name]) VALUES (19, N'625683, г. Лесной, ул. 8 Марта')
+INSERT [dbo].[Points] ([Id], [Name]) VALUES (35, N'630201, г. Лесной, ул. Комсомольская, 17')
+INSERT [dbo].[Points] ([Id], [Name]) VALUES (3, N'630370, г. Лесной, ул. Шоссейная, 24')
+INSERT [dbo].[Points] ([Id], [Name]) VALUES (14, N'660007, г.Лесной, ул. Октябрьская, 19')
+INSERT [dbo].[Points] ([Id], [Name]) VALUES (27, N'660540, г. Лесной, ул. Солнечная, 25')
+SET IDENTITY_INSERT [dbo].[Points] OFF
+GO
+SET IDENTITY_INSERT [dbo].[Makers] ON
+INSERT [dbo].[Makers] ([Id], [Name]) VALUES (5, N'Aero')
+INSERT [dbo].[Makers] ([Id], [Name]) VALUES (6, N'Fizard')
+INSERT [dbo].[Makers] ([Id], [Name]) VALUES (7, N'kari')
+INSERT [dbo].[Makers] ([Id], [Name]) VALUES (4, N'NEXT')
+INSERT [dbo].[Makers] ([Id], [Name]) VALUES (2, N'Shimano')
+INSERT [dbo].[Makers] ([Id], [Name]) VALUES (3, N'Skill bike')
+INSERT [dbo].[Makers] ([Id], [Name]) VALUES (1, N'Slash')
+SET IDENTITY_INSERT [dbo].[Makers] OFF
+GO
+SET IDENTITY_INSERT [dbo].[Suppliers] ON
+INSERT [dbo].[Suppliers] ([Id], [Name]) VALUES (5, N'kari')
+INSERT [dbo].[Suppliers] ([Id], [Name]) VALUES (1, N'ВелоСтрана')
+INSERT [dbo].[Suppliers] ([Id], [Name]) VALUES (4, N'ПерспективаГрупп')
+INSERT [dbo].[Suppliers] ([Id], [Name]) VALUES (3, N'Скилс')
+INSERT [dbo].[Suppliers] ([Id], [Name]) VALUES (2, N'ЯндексМаркет')
+SET IDENTITY_INSERT [dbo].[Suppliers] OFF
+GO
+SET IDENTITY_INSERT [dbo].[Categories] ON
+INSERT [dbo].[Categories] ([Id], [Name]) VALUES (1, N'Велосипед взрослый горный')
+INSERT [dbo].[Categories] ([Id], [Name]) VALUES (3, N'Велосипед городской взрослый')
+INSERT [dbo].[Categories] ([Id], [Name]) VALUES (2, N'Велосипед городской подростковый')
+INSERT [dbo].[Categories] ([Id], [Name]) VALUES (4, N'Велосипед детский горный')
+INSERT [dbo].[Categories] ([Id], [Name]) VALUES (5, N'Велосипед детский городской')
+SET IDENTITY_INSERT [dbo].[Categories] OFF
+GO
+SET IDENTITY_INSERT [dbo].[Products] ON
+INSERT [dbo].[Products] ([Id], [Sku], [Name], [Unit], [Price], [SupplierId], [MakerId], [CategoryId], [Discount], [Stock], [Description], [Photo]) VALUES (1, N'А112Т4', N'Велосипед взрослый горный Slash Stream 27.5 колеса (2025) 17" Черный (162-172 см)', N'шт.', CAST(19775.00 AS Decimal(12, 2)), 1, 1, 1, 30, 15, N'Горный велосипед Slash Stream 27.5 (2025) – легкий и надежный компаньон для поездок по пересеченной местности. Мощные шатуны интенсивно передают усилия мышц на вал каретки.', N'1.jpg')
+INSERT [dbo].[Products] ([Id], [Sku], [Name], [Unit], [Price], [SupplierId], [MakerId], [CategoryId], [Discount], [Stock], [Description], [Photo]) VALUES (2, N'G843H5', N'Велосипед взрослый горный Slash Stream 27.5 колеса (2025) 19" Синий (172-182 см)', N'шт.', CAST(19791.00 AS Decimal(12, 2)), 1, 1, 1, 30, 9, N'В комплектацию включены дисковые механические тормоза RPT DSC-310. Особый упор разработчики рамы данной модели сделали на увеличение прочности мест наибольшей нагрузки.', N'2.jpg')
+INSERT [dbo].[Products] ([Id], [Sku], [Name], [Unit], [Price], [SupplierId], [MakerId], [CategoryId], [Discount], [Stock], [Description], [Photo]) VALUES (3, N'D325D4', N'Велосипед городской подростковый серый', N'шт.', CAST(9919.00 AS Decimal(12, 2)), 2, 2, 2, 5, 12, N'Городской подростковый велосипед - идеальный выбор для активного образа жизни!
+Откройте для себя комфорт и свободу передвижения с нашим стильным городским велосипедом.', N'3.jpg')
+INSERT [dbo].[Products] ([Id], [Sku], [Name], [Unit], [Price], [SupplierId], [MakerId], [CategoryId], [Discount], [Stock], [Description], [Photo]) VALUES (4, N'S432T5', N'Велосипед Skill Bike 3051, городской, 21 скорость, сталь, 29" колеса, черно-красный', N'шт.', CAST(16442.00 AS Decimal(12, 2)), 3, 3, 3, 15, 15, N'SKILL BIKE модель 3051 - горный велосипед на спицах, обеспечивающий уверенную и комфортную езду как по городским улицам, так и по горной местности.', N'4.jpg')
+INSERT [dbo].[Products] ([Id], [Sku], [Name], [Unit], [Price], [SupplierId], [MakerId], [CategoryId], [Discount], [Stock], [Description], [Photo]) VALUES (5, N'F325D4', N'Велосипед Skillbike 3052, горный, складной, рама 17 дюймов, колеса 26 дюймов, 21 скорость', N'шт.', CAST(17985.00 AS Decimal(12, 2)), 3, 3, 1, 18, 50, N'SKILL BIKE модель 3052 - велосипед складной, предназначен для тех, кто ценит комфорт, стиль и максимальную мобильность. Горный велосипед легко помещается в багажник и идеально подходит для активных поездок в городской суете.', N'5.jpg')
+INSERT [dbo].[Products] ([Id], [Sku], [Name], [Unit], [Price], [SupplierId], [MakerId], [CategoryId], [Discount], [Stock], [Description], [Photo]) VALUES (6, N'G432G6', N'Велосипед Skill Bike 3053, горный, двухподвесный, рама 17 дюймов, колеса 26 дюймов, 21 скорость', N'шт.', CAST(17621.00 AS Decimal(12, 2)), 3, 3, 1, 20, 0, N'SKILL BIKE модель 3053 - горный велосипед на литых дисках, имеет амортизаторы как на переднем, так и на заднем колесе.', N'6.jpg')
+INSERT [dbo].[Products] ([Id], [Sku], [Name], [Unit], [Price], [SupplierId], [MakerId], [CategoryId], [Discount], [Stock], [Description], [Photo]) VALUES (7, N'H542F5', N'Велосипед MILANO M300, горный, для взрослых, 26", 7 скоростей', N'шт.', CAST(13509.00 AS Decimal(12, 2)), 4, 4, 1, 4, 5, N'Горный велосипед MILANO M300 с диаметром колес 26 дюйма подойдет для подростков и взрослых, без усилий позволит преодолевать любые непроходимые каменистые поверхности и зоны бездорожья.', N'7.jpg')
+INSERT [dbo].[Products] ([Id], [Sku], [Name], [Unit], [Price], [SupplierId], [MakerId], [CategoryId], [Discount], [Stock], [Description], [Photo]) VALUES (8, N'C346F5', N'Горный велосипед скоростной, колёса 24", рама - 14", черно-красный', N'шт.', CAST(15212.00 AS Decimal(12, 2)), 4, 5, 4, 5, 4, N'Горный велосипед – это надежный и стильный выбор для любителей активного отдыха. Удобное седло из искусственной кожи и наличие подножки добавляют удобства во время поездок.', N'8.jpg')
+INSERT [dbo].[Products] ([Id], [Sku], [Name], [Unit], [Price], [SupplierId], [MakerId], [CategoryId], [Discount], [Stock], [Description], [Photo]) VALUES (9, N'F256G6', N'26" Велосипед Fizard, 15" алюминий, дисковые тормоза, 21 скорость, серый', N'шт.', CAST(15126.00 AS Decimal(12, 2)), 4, 6, 4, 25, 3, N'Горный велосипед Fizard — надёжный универсальный маунтинбайк для города и бездорожья.', N'9.jpg')
+INSERT [dbo].[Products] ([Id], [Sku], [Name], [Unit], [Price], [SupplierId], [MakerId], [CategoryId], [Discount], [Stock], [Description], [Photo]) VALUES (10, N'J532V5', N'Велосипед двухколесный детский 14 дюймов, со светящимися колесами, черный', N'шт.', CAST(6417.00 AS Decimal(12, 2)), 5, 7, 5, 8, 6, N'Велосипед двухколесный детский 14 дюймов от Kari - это надежный и безопасный транспорт для вашего ребенка.', NULL)
+SET IDENTITY_INSERT [dbo].[Products] OFF
+GO
+SET IDENTITY_INSERT [dbo].[Statuses] ON
+INSERT [dbo].[Statuses] ([Id], [Name]) VALUES (2, N'В обработке')
+INSERT [dbo].[Statuses] ([Id], [Name]) VALUES (3, N'Готов к выдаче')
+INSERT [dbo].[Statuses] ([Id], [Name]) VALUES (4, N'Завершен')
+INSERT [dbo].[Statuses] ([Id], [Name]) VALUES (1, N'Новый')
+INSERT [dbo].[Statuses] ([Id], [Name]) VALUES (5, N'Отменён')
+SET IDENTITY_INSERT [dbo].[Statuses] OFF
+GO
+SET IDENTITY_INSERT [dbo].[Orders] ON
+INSERT [dbo].[Orders] ([Id], [UserId], [PointId], [Placed], [Delivery], [Code], [StatusId]) VALUES (1, 10, 1, CAST(N'2023-02-27' AS Date), CAST(N'2023-04-20' AS Date), 901, 1)
+INSERT [dbo].[Orders] ([Id], [UserId], [PointId], [Placed], [Delivery], [Code], [StatusId]) VALUES (2, 1, 11, CAST(N'2022-09-28' AS Date), CAST(N'2023-04-21' AS Date), 902, 1)
+INSERT [dbo].[Orders] ([Id], [UserId], [PointId], [Placed], [Delivery], [Code], [StatusId]) VALUES (3, 2, 2, CAST(N'2023-03-21' AS Date), CAST(N'2023-04-22' AS Date), 903, 1)
+INSERT [dbo].[Orders] ([Id], [UserId], [PointId], [Placed], [Delivery], [Code], [StatusId]) VALUES (4, 3, 11, CAST(N'2023-02-20' AS Date), CAST(N'2023-04-23' AS Date), 904, 4)
+INSERT [dbo].[Orders] ([Id], [UserId], [PointId], [Placed], [Delivery], [Code], [StatusId]) VALUES (5, 10, 2, CAST(N'2023-03-17' AS Date), CAST(N'2023-04-24' AS Date), 905, 4)
+INSERT [dbo].[Orders] ([Id], [UserId], [PointId], [Placed], [Delivery], [Code], [StatusId]) VALUES (6, 1, 15, CAST(N'2023-03-01' AS Date), CAST(N'2023-04-25' AS Date), 906, 4)
+INSERT [dbo].[Orders] ([Id], [UserId], [PointId], [Placed], [Delivery], [Code], [StatusId]) VALUES (7, 2, 3, CAST(N'2023-02-28' AS Date), CAST(N'2023-04-26' AS Date), 907, 4)
+INSERT [dbo].[Orders] ([Id], [UserId], [PointId], [Placed], [Delivery], [Code], [StatusId]) VALUES (8, 3, 19, CAST(N'2023-03-31' AS Date), CAST(N'2023-04-27' AS Date), 908, 1)
+INSERT [dbo].[Orders] ([Id], [UserId], [PointId], [Placed], [Delivery], [Code], [StatusId]) VALUES (9, 10, 5, CAST(N'2023-04-02' AS Date), CAST(N'2023-04-28' AS Date), 909, 1)
+INSERT [dbo].[Orders] ([Id], [UserId], [PointId], [Placed], [Delivery], [Code], [StatusId]) VALUES (10, 10, 19, CAST(N'2023-04-03' AS Date), CAST(N'2023-04-29' AS Date), 910, 1)
+SET IDENTITY_INSERT [dbo].[Orders] OFF
+GO
+INSERT [dbo].[Items] ([OrderId], [ProductId], [Quantity]) VALUES (1, 1, 2)
+INSERT [dbo].[Items] ([OrderId], [ProductId], [Quantity]) VALUES (1, 2, 2)
+INSERT [dbo].[Items] ([OrderId], [ProductId], [Quantity]) VALUES (2, 1, 1)
+INSERT [dbo].[Items] ([OrderId], [ProductId], [Quantity]) VALUES (2, 2, 1)
+INSERT [dbo].[Items] ([OrderId], [ProductId], [Quantity]) VALUES (3, 3, 10)
+INSERT [dbo].[Items] ([OrderId], [ProductId], [Quantity]) VALUES (3, 4, 10)
+INSERT [dbo].[Items] ([OrderId], [ProductId], [Quantity]) VALUES (4, 3, 4)
+INSERT [dbo].[Items] ([OrderId], [ProductId], [Quantity]) VALUES (4, 5, 5)
+INSERT [dbo].[Items] ([OrderId], [ProductId], [Quantity]) VALUES (5, 6, 20)
+INSERT [dbo].[Items] ([OrderId], [ProductId], [Quantity]) VALUES (5, 7, 20)
+INSERT [dbo].[Items] ([OrderId], [ProductId], [Quantity]) VALUES (6, 1, 2)
+INSERT [dbo].[Items] ([OrderId], [ProductId], [Quantity]) VALUES (6, 2, 2)
+INSERT [dbo].[Items] ([OrderId], [ProductId], [Quantity]) VALUES (7, 8, 3)
+INSERT [dbo].[Items] ([OrderId], [ProductId], [Quantity]) VALUES (7, 9, 3)
+INSERT [dbo].[Items] ([OrderId], [ProductId], [Quantity]) VALUES (8, 5, 1)
+INSERT [dbo].[Items] ([OrderId], [ProductId], [Quantity]) VALUES (8, 6, 1)
+INSERT [dbo].[Items] ([OrderId], [ProductId], [Quantity]) VALUES (9, 9, 1)
+INSERT [dbo].[Items] ([OrderId], [ProductId], [Quantity]) VALUES (9, 10, 5)
+INSERT [dbo].[Items] ([OrderId], [ProductId], [Quantity]) VALUES (10, 9, 5)
+INSERT [dbo].[Items] ([OrderId], [ProductId], [Quantity]) VALUES (10, 10, 5)
+GO
+ALTER TABLE [dbo].[Users]  WITH CHECK ADD FOREIGN KEY([RoleId])
+REFERENCES [dbo].[Roles] ([Id])
+GO
+ALTER TABLE [dbo].[Products]  WITH CHECK ADD FOREIGN KEY([CategoryId])
+REFERENCES [dbo].[Categories] ([Id])
+GO
+ALTER TABLE [dbo].[Products]  WITH CHECK ADD FOREIGN KEY([MakerId])
+REFERENCES [dbo].[Makers] ([Id])
+GO
+ALTER TABLE [dbo].[Products]  WITH CHECK ADD FOREIGN KEY([SupplierId])
+REFERENCES [dbo].[Suppliers] ([Id])
+GO
+ALTER TABLE [dbo].[Products]  WITH CHECK ADD CHECK  (([Discount]>=(0) AND [Discount]<=(100)))
+GO
+ALTER TABLE [dbo].[Products]  WITH CHECK ADD CHECK  (([Price]>=(0)))
+GO
+ALTER TABLE [dbo].[Products]  WITH CHECK ADD CHECK  (([Stock]>=(0)))
+GO
+ALTER TABLE [dbo].[Orders]  WITH CHECK ADD FOREIGN KEY([PointId])
+REFERENCES [dbo].[Points] ([Id])
+GO
+ALTER TABLE [dbo].[Orders]  WITH CHECK ADD FOREIGN KEY([StatusId])
+REFERENCES [dbo].[Statuses] ([Id])
+GO
+ALTER TABLE [dbo].[Orders]  WITH CHECK ADD FOREIGN KEY([UserId])
+REFERENCES [dbo].[Users] ([Id])
+GO
+ALTER TABLE [dbo].[Orders]  WITH CHECK ADD CHECK  (([Delivery]>=[Placed]))
+GO
+ALTER TABLE [dbo].[Items]  WITH CHECK ADD FOREIGN KEY([OrderId])
+REFERENCES [dbo].[Orders] ([Id])
+ON DELETE CASCADE
+GO
+ALTER TABLE [dbo].[Items]  WITH CHECK ADD FOREIGN KEY([ProductId])
+REFERENCES [dbo].[Products] ([Id])
+GO
+ALTER TABLE [dbo].[Items]  WITH CHECK ADD CHECK  (([Quantity]>(0)))
+GO
+USE [master]
+GO
+ALTER DATABASE [UP02Bikes] SET READ_WRITE
+GO
