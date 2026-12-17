@@ -1,0 +1,503 @@
+﻿USE [master]
+GO
+/****** Объект:  Database [UP02Materials]    Дата создания скрипта: 17.12.2026 3:19:34 ******/ 
+CREATE DATABASE [UP02Materials]
+ CONTAINMENT = NONE
+ ON  PRIMARY 
+( NAME = N'UP02Materials', FILENAME = N'C:\Users\ARINA\UP02Materials.mdf' , SIZE = 8192KB , MAXSIZE = UNLIMITED, FILEGROWTH = 65536KB )
+ LOG ON 
+( NAME = N'UP02Materials_log', FILENAME = N'C:\Users\ARINA\UP02Materials_log.ldf' , SIZE = 8192KB , MAXSIZE = 2048GB , FILEGROWTH = 65536KB )
+ COLLATE SQL_Latin1_General_CP1_CI_AS
+ WITH CATALOG_COLLATION = DATABASE_DEFAULT, LEDGER = OFF
+GO
+IF (1 = FULLTEXTSERVICEPROPERTY('IsFullTextInstalled'))
+begin
+EXEC [UP02Materials].[dbo].[sp_fulltext_database] @action = 'enable'
+end
+GO
+ALTER DATABASE [UP02Materials] SET ANSI_NULL_DEFAULT OFF
+GO
+ALTER DATABASE [UP02Materials] SET ANSI_NULLS OFF
+GO
+ALTER DATABASE [UP02Materials] SET ANSI_PADDING OFF
+GO
+ALTER DATABASE [UP02Materials] SET ANSI_WARNINGS OFF
+GO
+ALTER DATABASE [UP02Materials] SET ARITHABORT OFF
+GO
+ALTER DATABASE [UP02Materials] SET AUTO_CLOSE ON
+GO
+ALTER DATABASE [UP02Materials] SET AUTO_SHRINK OFF
+GO
+ALTER DATABASE [UP02Materials] SET AUTO_UPDATE_STATISTICS ON
+GO
+ALTER DATABASE [UP02Materials] SET CURSOR_CLOSE_ON_COMMIT OFF
+GO
+ALTER DATABASE [UP02Materials] SET CURSOR_DEFAULT  GLOBAL
+GO
+ALTER DATABASE [UP02Materials] SET CONCAT_NULL_YIELDS_NULL OFF
+GO
+ALTER DATABASE [UP02Materials] SET NUMERIC_ROUNDABORT OFF
+GO
+ALTER DATABASE [UP02Materials] SET QUOTED_IDENTIFIER OFF
+GO
+ALTER DATABASE [UP02Materials] SET RECURSIVE_TRIGGERS OFF
+GO
+ALTER DATABASE [UP02Materials] SET  ENABLE_BROKER
+GO
+ALTER DATABASE [UP02Materials] SET AUTO_UPDATE_STATISTICS_ASYNC OFF
+GO
+ALTER DATABASE [UP02Materials] SET DATE_CORRELATION_OPTIMIZATION OFF
+GO
+ALTER DATABASE [UP02Materials] SET TRUSTWORTHY OFF
+GO
+ALTER DATABASE [UP02Materials] SET ALLOW_SNAPSHOT_ISOLATION OFF
+GO
+ALTER DATABASE [UP02Materials] SET PARAMETERIZATION SIMPLE
+GO
+ALTER DATABASE [UP02Materials] SET READ_COMMITTED_SNAPSHOT OFF
+GO
+ALTER DATABASE [UP02Materials] SET HONOR_BROKER_PRIORITY OFF
+GO
+ALTER DATABASE [UP02Materials] SET RECOVERY SIMPLE
+GO
+ALTER DATABASE [UP02Materials] SET  MULTI_USER
+GO
+ALTER DATABASE [UP02Materials] SET PAGE_VERIFY CHECKSUM
+GO
+ALTER DATABASE [UP02Materials] SET DB_CHAINING OFF
+GO
+ALTER DATABASE [UP02Materials] SET FILESTREAM( NON_TRANSACTED_ACCESS = OFF )
+GO
+ALTER DATABASE [UP02Materials] SET TARGET_RECOVERY_TIME = 60 SECONDS
+GO
+ALTER DATABASE [UP02Materials] SET DELAYED_DURABILITY = DISABLED
+GO
+ALTER DATABASE [UP02Materials] SET OPTIMIZED_LOCKING = OFF
+GO
+ALTER DATABASE [UP02Materials] SET ACCELERATED_DATABASE_RECOVERY = OFF
+GO
+ALTER DATABASE [UP02Materials] SET QUERY_STORE = ON
+GO
+ALTER DATABASE [UP02Materials] SET QUERY_STORE (OPERATION_MODE = READ_WRITE, CLEANUP_POLICY = (STALE_QUERY_THRESHOLD_DAYS = 30), DATA_FLUSH_INTERVAL_SECONDS = 900, INTERVAL_LENGTH_MINUTES = 60, MAX_STORAGE_SIZE_MB = 1000, QUERY_CAPTURE_MODE = AUTO, SIZE_BASED_CLEANUP_MODE = AUTO, MAX_PLANS_PER_QUERY = 200, WAIT_STATS_CAPTURE_MODE = ON)
+GO
+ALTER DATABASE [UP02Materials] SET  READ_WRITE
+GO
+USE [UP02Materials]
+GO
+/****** Объект:  Table [dbo].[Roles]    Дата создания скрипта: 17.12.2026 3:19:37 ******/ 
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Roles](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[Name] [nvarchar](300) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY],
+UNIQUE NONCLUSTERED 
+(
+	[Name] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Объект:  Table [dbo].[Users]    Дата создания скрипта: 17.12.2026 3:19:37 ******/ 
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Users](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[RoleId] [int] NOT NULL,
+	[FullName] [nvarchar](150) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+	[Login] [nvarchar](150) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+	[Salt] [char](32) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+	[Digest] [char](64) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY],
+UNIQUE NONCLUSTERED 
+(
+	[Login] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Объект:  Table [dbo].[Points]    Дата создания скрипта: 17.12.2026 3:19:37 ******/ 
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Points](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[Name] [nvarchar](300) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY],
+UNIQUE NONCLUSTERED 
+(
+	[Name] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Объект:  Table [dbo].[Makers]    Дата создания скрипта: 17.12.2026 3:19:37 ******/ 
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Makers](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[Name] [nvarchar](300) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY],
+UNIQUE NONCLUSTERED 
+(
+	[Name] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Объект:  Table [dbo].[Suppliers]    Дата создания скрипта: 17.12.2026 3:19:37 ******/ 
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Suppliers](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[Name] [nvarchar](300) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY],
+UNIQUE NONCLUSTERED 
+(
+	[Name] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Объект:  Table [dbo].[Categories]    Дата создания скрипта: 17.12.2026 3:19:37 ******/ 
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Categories](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[Name] [nvarchar](300) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY],
+UNIQUE NONCLUSTERED 
+(
+	[Name] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Объект:  Table [dbo].[Products]    Дата создания скрипта: 17.12.2026 3:19:39 ******/ 
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Products](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[Sku] [nvarchar](40) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+	[Name] [nvarchar](500) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+	[Unit] [nvarchar](30) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+	[Price] [decimal](12, 2) NOT NULL,
+	[SupplierId] [int] NOT NULL,
+	[MakerId] [int] NOT NULL,
+	[CategoryId] [int] NOT NULL,
+	[Discount] [int] NOT NULL,
+	[Stock] [int] NOT NULL,
+	[Description] [nvarchar](max) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+	[Photo] [nvarchar](255) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY],
+UNIQUE NONCLUSTERED 
+(
+	[Sku] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Объект:  Table [dbo].[Statuses]    Дата создания скрипта: 17.12.2026 3:19:39 ******/ 
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Statuses](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[Name] [nvarchar](300) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY],
+UNIQUE NONCLUSTERED 
+(
+	[Name] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Объект:  Table [dbo].[Orders]    Дата создания скрипта: 17.12.2026 3:19:40 ******/ 
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Orders](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[UserId] [int] NOT NULL,
+	[PointId] [int] NOT NULL,
+	[Placed] [date] NOT NULL,
+	[Delivery] [date] NOT NULL,
+	[Code] [int] NOT NULL,
+	[StatusId] [int] NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Объект:  Table [dbo].[Items]    Дата создания скрипта: 17.12.2026 3:19:41 ******/ 
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Items](
+	[OrderId] [int] NOT NULL,
+	[ProductId] [int] NOT NULL,
+	[Quantity] [int] NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[OrderId] ASC,
+	[ProductId] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+SET IDENTITY_INSERT [dbo].[Roles] ON
+INSERT [dbo].[Roles] ([Id], [Name]) VALUES (1, N'Администратор')
+INSERT [dbo].[Roles] ([Id], [Name]) VALUES (3, N'Клиент')
+INSERT [dbo].[Roles] ([Id], [Name]) VALUES (2, N'Менеджер')
+SET IDENTITY_INSERT [dbo].[Roles] OFF
+GO
+SET IDENTITY_INSERT [dbo].[Users] ON
+INSERT [dbo].[Users] ([Id], [RoleId], [FullName], [Login], [Salt], [Digest]) VALUES (1, 1, N'Ворсин Петр Евгеньевич', N'94d5ous@gmail.com', N'afe5d46b4d2f2f5aae64a20886374018', N'132070578fe62b3ee7afbd6774496f5747f78164eea443e215017ef9456ab7ee')
+INSERT [dbo].[Users] ([Id], [RoleId], [FullName], [Login], [Salt], [Digest]) VALUES (2, 1, N'Старикова Елена Павловна', N'uth4iz@mail.com', N'69a2d7ec8dfd4f64ffc2a488f4fdcc23', N'faad9ac5da98619d329c9e501b82c11629962f93156468b24d513aadc0b420a0')
+INSERT [dbo].[Users] ([Id], [RoleId], [FullName], [Login], [Salt], [Digest]) VALUES (3, 1, N'Одинцов Серафим Артёмович', N'yzls62@outlook.com', N'9d624a66c88c03496e7caee0f66981d2', N'a78b781f364663be2f82ab56816f1a9290f6e887f88571d8b882ea2e4e4a9009')
+INSERT [dbo].[Users] ([Id], [RoleId], [FullName], [Login], [Salt], [Digest]) VALUES (4, 2, N'Степанов Михаил Артёмович', N'1diph5e@tutanota.com', N'a6565955be2bf5e6aa72ad9fa88045a5', N'8ac2dfd79fccb3d0444219c8f064165f16d9a8600dd6596e3e289db351c029bb')
+INSERT [dbo].[Users] ([Id], [RoleId], [FullName], [Login], [Salt], [Digest]) VALUES (5, 2, N'Ворсин Петр Евгеньевич', N'tjde7c@yahoo.com', N'ccaad87fa9f96bfecbc64661b90123e8', N'd2f30f21c57c80e01f7e780f7add16f4a6d7f5004e1072eccb8936b0014190bc')
+INSERT [dbo].[Users] ([Id], [RoleId], [FullName], [Login], [Salt], [Digest]) VALUES (6, 2, N'Старикова Елена Павловна', N'wpmrc3do@tutanota.com', N'797c5eb9de0a688a2fe66c1ffbd4ef7b', N'14f34553ce2a13ed0c4beef0c152a450fc1330fe87aa23d9596ad196ac8ac33d')
+INSERT [dbo].[Users] ([Id], [RoleId], [FullName], [Login], [Salt], [Digest]) VALUES (7, 3, N'Михайлюк Анна Вячеславовна', N'5d4zbu@tutanota.com', N'25b4846c8e084b611879cda41cdb089a', N'fbdfe829a49639937709a22aba9d36c3df404e299d0e72d593199878dbbf56be')
+INSERT [dbo].[Users] ([Id], [RoleId], [FullName], [Login], [Salt], [Digest]) VALUES (8, 3, N'Ситдикова Елена Анатольевна', N'ptec8ym@yahoo.com', N'3e4e4ab15da5106ddcd3c60fb6d39181', N'5d4d22308b7675c241ceb15634224a032d4b20eb2769366f25aa42b9c1ff45c7')
+INSERT [dbo].[Users] ([Id], [RoleId], [FullName], [Login], [Salt], [Digest]) VALUES (9, 3, N'Никифорова Весения Николаевна', N'1qz4kw@mail.com', N'1c4ec1842af3dd9ecacb27aea7ae0fb2', N'163fd1bea8ad52f346b3dbb1fc5920a5cd1ccabad14ce88d6e07e3d8b14ca6d4')
+INSERT [dbo].[Users] ([Id], [RoleId], [FullName], [Login], [Salt], [Digest]) VALUES (10, 3, N'Сазонов Руслан Германович', N'4np6se@mail.com', N'13b29f93c0ea8ac7807f4d5db409d1fd', N'c0c21e9089568a3be30a68ce0e4eaebe166d6fa4f4015db8ed2d6e61b086ee91')
+SET IDENTITY_INSERT [dbo].[Users] OFF
+GO
+SET IDENTITY_INSERT [dbo].[Points] ON
+INSERT [dbo].[Points] ([Id], [Name]) VALUES (2, N'125061, г. Лесной, ул. Подгорная, 8')
+INSERT [dbo].[Points] ([Id], [Name]) VALUES (29, N'125703, г. Лесной, ул. Партизанская, 49')
+INSERT [dbo].[Points] ([Id], [Name]) VALUES (28, N'125837, г. Лесной, ул. Шоссейная, 40')
+INSERT [dbo].[Points] ([Id], [Name]) VALUES (36, N'190949, г. Лесной, ул. Мичурина, 26')
+INSERT [dbo].[Points] ([Id], [Name]) VALUES (24, N'344288, г. Лесной, ул. Чехова, 1')
+INSERT [dbo].[Points] ([Id], [Name]) VALUES (16, N'394060, г.Лесной, ул. Фрунзе, 43')
+INSERT [dbo].[Points] ([Id], [Name]) VALUES (26, N'394242, г. Лесной, ул. Коммунистическая, 43')
+INSERT [dbo].[Points] ([Id], [Name]) VALUES (21, N'394782, г. Лесной, ул. Чехова, 3')
+INSERT [dbo].[Points] ([Id], [Name]) VALUES (4, N'400562, г. Лесной, ул. Зеленая, 32')
+INSERT [dbo].[Points] ([Id], [Name]) VALUES (11, N'410172, г. Лесной, ул. Северная, 13')
+INSERT [dbo].[Points] ([Id], [Name]) VALUES (6, N'410542, г. Лесной, ул. Светлая, 46')
+INSERT [dbo].[Points] ([Id], [Name]) VALUES (17, N'410661, г. Лесной, ул. Школьная, 50')
+INSERT [dbo].[Points] ([Id], [Name]) VALUES (1, N'420151, г. Лесной, ул. Вишневая, 32')
+INSERT [dbo].[Points] ([Id], [Name]) VALUES (32, N'426030, г. Лесной, ул. Маяковского, 44')
+INSERT [dbo].[Points] ([Id], [Name]) VALUES (8, N'443890, г. Лесной, ул. Коммунистическая, 1')
+INSERT [dbo].[Points] ([Id], [Name]) VALUES (33, N'450375, г. Лесной ул. Клубная, 44')
+INSERT [dbo].[Points] ([Id], [Name]) VALUES (23, N'450558, г. Лесной, ул. Набережная, 30')
+INSERT [dbo].[Points] ([Id], [Name]) VALUES (20, N'450983, г.Лесной, ул. Комсомольская, 26')
+INSERT [dbo].[Points] ([Id], [Name]) VALUES (13, N'454311, г.Лесной, ул. Новая, 19')
+INSERT [dbo].[Points] ([Id], [Name]) VALUES (22, N'603002, г. Лесной, ул. Дзержинского, 28')
+INSERT [dbo].[Points] ([Id], [Name]) VALUES (15, N'603036, г. Лесной, ул. Садовая, 4')
+INSERT [dbo].[Points] ([Id], [Name]) VALUES (9, N'603379, г. Лесной, ул. Спортивная, 46')
+INSERT [dbo].[Points] ([Id], [Name]) VALUES (10, N'603721, г. Лесной, ул. Гоголя, 41')
+INSERT [dbo].[Points] ([Id], [Name]) VALUES (25, N'614164, г.Лесной,  ул. Степная, 30')
+INSERT [dbo].[Points] ([Id], [Name]) VALUES (5, N'614510, г. Лесной, ул. Маяковского, 47')
+INSERT [dbo].[Points] ([Id], [Name]) VALUES (12, N'614611, г. Лесной, ул. Молодежная, 50')
+INSERT [dbo].[Points] ([Id], [Name]) VALUES (31, N'614753, г. Лесной, ул. Полевая, 35')
+INSERT [dbo].[Points] ([Id], [Name]) VALUES (7, N'620839, г. Лесной, ул. Цветочная, 8')
+INSERT [dbo].[Points] ([Id], [Name]) VALUES (30, N'625283, г. Лесной, ул. Победы, 46')
+INSERT [dbo].[Points] ([Id], [Name]) VALUES (34, N'625560, г. Лесной, ул. Некрасова, 12')
+INSERT [dbo].[Points] ([Id], [Name]) VALUES (18, N'625590, г. Лесной, ул. Коммунистическая, 20')
+INSERT [dbo].[Points] ([Id], [Name]) VALUES (19, N'625683, г. Лесной, ул. 8 Марта')
+INSERT [dbo].[Points] ([Id], [Name]) VALUES (35, N'630201, г. Лесной, ул. Комсомольская, 17')
+INSERT [dbo].[Points] ([Id], [Name]) VALUES (3, N'630370, г. Лесной, ул. Шоссейная, 24')
+INSERT [dbo].[Points] ([Id], [Name]) VALUES (14, N'660007, г.Лесной, ул. Октябрьская, 19')
+INSERT [dbo].[Points] ([Id], [Name]) VALUES (27, N'660540, г. Лесной, ул. Солнечная, 25')
+SET IDENTITY_INSERT [dbo].[Points] OFF
+GO
+SET IDENTITY_INSERT [dbo].[Makers] ON
+INSERT [dbo].[Makers] ([Id], [Name]) VALUES (11, N'Armero')
+INSERT [dbo].[Makers] ([Id], [Name]) VALUES (17, N'Delta')
+INSERT [dbo].[Makers] ([Id], [Name]) VALUES (10, N'Hesler')
+INSERT [dbo].[Makers] ([Id], [Name]) VALUES (16, N'Husqvarna')
+INSERT [dbo].[Makers] ([Id], [Name]) VALUES (13, N'KILIMGRIN')
+INSERT [dbo].[Makers] ([Id], [Name]) VALUES (3, N'Knauf')
+INSERT [dbo].[Makers] ([Id], [Name]) VALUES (4, N'MixMaster')
+INSERT [dbo].[Makers] ([Id], [Name]) VALUES (15, N'RUIZ')
+INSERT [dbo].[Makers] ([Id], [Name]) VALUES (7, N'Vinylon')
+INSERT [dbo].[Makers] ([Id], [Name]) VALUES (9, N'Weber')
+INSERT [dbo].[Makers] ([Id], [Name]) VALUES (12, N'Wenzo Roma')
+INSERT [dbo].[Makers] ([Id], [Name]) VALUES (6, N'ВОЛМА')
+INSERT [dbo].[Makers] ([Id], [Name]) VALUES (2, N'Изостронг')
+INSERT [dbo].[Makers] ([Id], [Name]) VALUES (14, N'Исток')
+INSERT [dbo].[Makers] ([Id], [Name]) VALUES (5, N'ЛСР')
+INSERT [dbo].[Makers] ([Id], [Name]) VALUES (1, N'М500')
+INSERT [dbo].[Makers] ([Id], [Name]) VALUES (8, N'Павловский завод')
+SET IDENTITY_INSERT [dbo].[Makers] OFF
+GO
+SET IDENTITY_INSERT [dbo].[Suppliers] ON
+INSERT [dbo].[Suppliers] ([Id], [Name]) VALUES (11, N'Armero')
+INSERT [dbo].[Suppliers] ([Id], [Name]) VALUES (17, N'Delta')
+INSERT [dbo].[Suppliers] ([Id], [Name]) VALUES (10, N'Hesler')
+INSERT [dbo].[Suppliers] ([Id], [Name]) VALUES (16, N'Husqvarna')
+INSERT [dbo].[Suppliers] ([Id], [Name]) VALUES (13, N'KILIMGRIN')
+INSERT [dbo].[Suppliers] ([Id], [Name]) VALUES (3, N'Knauf')
+INSERT [dbo].[Suppliers] ([Id], [Name]) VALUES (4, N'MixMaster')
+INSERT [dbo].[Suppliers] ([Id], [Name]) VALUES (15, N'RUIZ')
+INSERT [dbo].[Suppliers] ([Id], [Name]) VALUES (7, N'Vinylon')
+INSERT [dbo].[Suppliers] ([Id], [Name]) VALUES (9, N'Weber')
+INSERT [dbo].[Suppliers] ([Id], [Name]) VALUES (12, N'Wenzo Roma')
+INSERT [dbo].[Suppliers] ([Id], [Name]) VALUES (6, N'ВОЛМА')
+INSERT [dbo].[Suppliers] ([Id], [Name]) VALUES (2, N'Изостронг')
+INSERT [dbo].[Suppliers] ([Id], [Name]) VALUES (14, N'Исток')
+INSERT [dbo].[Suppliers] ([Id], [Name]) VALUES (5, N'ЛСР')
+INSERT [dbo].[Suppliers] ([Id], [Name]) VALUES (1, N'М500')
+INSERT [dbo].[Suppliers] ([Id], [Name]) VALUES (8, N'Павловский завод')
+SET IDENTITY_INSERT [dbo].[Suppliers] OFF
+GO
+SET IDENTITY_INSERT [dbo].[Categories] ON
+INSERT [dbo].[Categories] ([Id], [Name]) VALUES (5, N'Защита лица, глаз, головы')
+INSERT [dbo].[Categories] ([Id], [Name]) VALUES (1, N'Общестроительные материалы')
+INSERT [dbo].[Categories] ([Id], [Name]) VALUES (4, N'Ручной инструмент')
+INSERT [dbo].[Categories] ([Id], [Name]) VALUES (2, N'Стеновые и фасадные материалы')
+INSERT [dbo].[Categories] ([Id], [Name]) VALUES (3, N'Сухие строительные смеси и гидроизоляция')
+SET IDENTITY_INSERT [dbo].[Categories] OFF
+GO
+SET IDENTITY_INSERT [dbo].[Products] ON
+INSERT [dbo].[Products] ([Id], [Sku], [Name], [Unit], [Price], [SupplierId], [MakerId], [CategoryId], [Discount], [Stock], [Description], [Photo]) VALUES (1, N'PMEZMH', N'Цемент', N'шт.', CAST(440.00 AS Decimal(12, 2)), 1, 1, 1, 8, 34, N'Цемент Евроцемент М500 Д0 ЦЕМ I 42,5 50 кг', N'PMEZMH.jpg')
+INSERT [dbo].[Products] ([Id], [Sku], [Name], [Unit], [Price], [SupplierId], [MakerId], [CategoryId], [Discount], [Stock], [Description], [Photo]) VALUES (2, N'BPV4MM', N'Пленка техническая', N'шт.', CAST(8.00 AS Decimal(12, 2)), 2, 2, 1, 8, 2, N'Пленка техническая полиэтиленовая Изостронг 60 мк 3 м рукав 1,5 м, пог.м', N'BPV4MM.jpg')
+INSERT [dbo].[Products] ([Id], [Sku], [Name], [Unit], [Price], [SupplierId], [MakerId], [CategoryId], [Discount], [Stock], [Description], [Photo]) VALUES (3, N'JVL42J', N'Пленка техническая', N'шт.', CAST(13.00 AS Decimal(12, 2)), 2, 2, 1, 4, 34, N'Пленка техническая полиэтиленовая Изостронг 100 мк 3 м рукав 1,5 м, пог.м', N'JVL42J.jpg')
+INSERT [dbo].[Products] ([Id], [Sku], [Name], [Unit], [Price], [SupplierId], [MakerId], [CategoryId], [Discount], [Stock], [Description], [Photo]) VALUES (4, N'F895RB', N'Песок строительный', N'шт.', CAST(102.00 AS Decimal(12, 2)), 3, 3, 1, 6, 7, N'Песок строительный 50 кг', N'F895RB.jpg')
+INSERT [dbo].[Products] ([Id], [Sku], [Name], [Unit], [Price], [SupplierId], [MakerId], [CategoryId], [Discount], [Stock], [Description], [Photo]) VALUES (5, N'3XBOTN', N'Керамзит фракция', N'шт.', CAST(110.00 AS Decimal(12, 2)), 4, 4, 1, 5, 21, N'Керамзит фракция 10-20 мм 0,05 куб.м', N'3XBOTN.jpg')
+INSERT [dbo].[Products] ([Id], [Sku], [Name], [Unit], [Price], [SupplierId], [MakerId], [CategoryId], [Discount], [Stock], [Description], [Photo]) VALUES (6, N'3L7RCZ', N'Газобетон', N'шт.', CAST(7400.00 AS Decimal(12, 2)), 5, 5, 2, 2, 20, N'Газобетон ЛСР 100х250х625 мм D400', N'3L7RCZ.jpg')
+INSERT [dbo].[Products] ([Id], [Sku], [Name], [Unit], [Price], [SupplierId], [MakerId], [CategoryId], [Discount], [Stock], [Description], [Photo]) VALUES (7, N'S72AM3', N'Пазогребневая плита', N'шт.', CAST(500.00 AS Decimal(12, 2)), 6, 6, 2, 5, 35, N'Пазогребневая плита ВОЛМА Гидро 667х500х80 мм полнотелая', N'S72AM3.jpg')
+INSERT [dbo].[Products] ([Id], [Sku], [Name], [Unit], [Price], [SupplierId], [MakerId], [CategoryId], [Discount], [Stock], [Description], [Photo]) VALUES (8, N'2G3280', N'Угол наружный', N'шт.', CAST(795.00 AS Decimal(12, 2)), 7, 7, 2, 9, 20, N'Угол наружный Vinylon 3050 мм серо-голубой', N'2G3280.jpg')
+INSERT [dbo].[Products] ([Id], [Sku], [Name], [Unit], [Price], [SupplierId], [MakerId], [CategoryId], [Discount], [Stock], [Description], [Photo]) VALUES (9, N'MIO8YV', N'Кирпич', N'шт.', CAST(30.00 AS Decimal(12, 2)), 6, 6, 2, 9, 31, N'Кирпич рядовой Боровичи полнотелый М150 250х120х65 мм 1NF', N'MIO8YV.jpg')
+INSERT [dbo].[Products] ([Id], [Sku], [Name], [Unit], [Price], [SupplierId], [MakerId], [CategoryId], [Discount], [Stock], [Description], [Photo]) VALUES (10, N'UER2QD', N'Скоба для пазогребневой плиты', N'шт.', CAST(25.00 AS Decimal(12, 2)), 3, 3, 2, 8, 27, N'Скоба для пазогребневой плиты Knauf С1 120х100 мм', N'UER2QD.jpg')
+INSERT [dbo].[Products] ([Id], [Sku], [Name], [Unit], [Price], [SupplierId], [MakerId], [CategoryId], [Discount], [Stock], [Description], [Photo]) VALUES (11, N'ZR70B4', N'Кирпич', N'шт.', CAST(16.00 AS Decimal(12, 2)), 8, 8, 2, 3, 0, N'Кирпич рядовой силикатный Павловский завод полнотелый М200 250х120х65 мм 1NF', NULL)
+INSERT [dbo].[Products] ([Id], [Sku], [Name], [Unit], [Price], [SupplierId], [MakerId], [CategoryId], [Discount], [Stock], [Description], [Photo]) VALUES (12, N'LPDDM4', N'Штукатурка гипсовая', N'шт.', CAST(500.00 AS Decimal(12, 2)), 3, 3, 3, 6, 38, N'Штукатурка гипсовая Knauf Ротбанд 30 кг', NULL)
+INSERT [dbo].[Products] ([Id], [Sku], [Name], [Unit], [Price], [SupplierId], [MakerId], [CategoryId], [Discount], [Stock], [Description], [Photo]) VALUES (13, N'LQ48MW', N'Штукатурка гипсовая', N'шт.', CAST(462.00 AS Decimal(12, 2)), 9, 9, 3, 6, 33, N'Штукатурка гипсовая Knauf МП-75 машинная 30 кг', NULL)
+INSERT [dbo].[Products] ([Id], [Sku], [Name], [Unit], [Price], [SupplierId], [MakerId], [CategoryId], [Discount], [Stock], [Description], [Photo]) VALUES (14, N'O43COU', N'Шпаклевка', N'шт.', CAST(750.00 AS Decimal(12, 2)), 6, 6, 3, 1, 16, N'Шпаклевка полимерная Weber.vetonit LR + для сухих помещений белая 20 кг', NULL)
+INSERT [dbo].[Products] ([Id], [Sku], [Name], [Unit], [Price], [SupplierId], [MakerId], [CategoryId], [Discount], [Stock], [Description], [Photo]) VALUES (15, N'M26EXW', N'Клей для плитки, керамогранита и камня', N'шт.', CAST(340.00 AS Decimal(12, 2)), 3, 3, 3, 8, 0, N'Клей для плитки, керамогранита и камня Крепс Усиленный серый (класс С1) 25 кг', NULL)
+INSERT [dbo].[Products] ([Id], [Sku], [Name], [Unit], [Price], [SupplierId], [MakerId], [CategoryId], [Discount], [Stock], [Description], [Photo]) VALUES (16, N'K0YACK', N'Смесь цементно-песчаная', N'шт.', CAST(160.00 AS Decimal(12, 2)), 4, 4, 3, 8, 19, N'Смесь цементно-песчаная (ЦПС) 300 по ТУ MixMaster Универсал 25 кг', NULL)
+INSERT [dbo].[Products] ([Id], [Sku], [Name], [Unit], [Price], [SupplierId], [MakerId], [CategoryId], [Discount], [Stock], [Description], [Photo]) VALUES (17, N'ASPXSG', N'Ровнитель', N'шт.', CAST(711.00 AS Decimal(12, 2)), 9, 9, 3, 10, 20, N'Ровнитель (наливной пол) финишный Weber.vetonit 4100 самовыравнивающийся высокопрочный 20 кг', NULL)
+INSERT [dbo].[Products] ([Id], [Sku], [Name], [Unit], [Price], [SupplierId], [MakerId], [CategoryId], [Discount], [Stock], [Description], [Photo]) VALUES (18, N'ZKQ5FF', N'Лезвие для ножа', N'шт.', CAST(65.00 AS Decimal(12, 2)), 10, 10, 4, 6, 6, N'Лезвие для ножа Hesler 18 мм прямое (10 шт.)', NULL)
+INSERT [dbo].[Products] ([Id], [Sku], [Name], [Unit], [Price], [SupplierId], [MakerId], [CategoryId], [Discount], [Stock], [Description], [Photo]) VALUES (19, N'4WZEOT', N'Лезвие для ножа', N'шт.', CAST(110.00 AS Decimal(12, 2)), 11, 11, 4, 6, 17, N'Лезвие для ножа Armero 18 мм прямое (10 шт.)', NULL)
+INSERT [dbo].[Products] ([Id], [Sku], [Name], [Unit], [Price], [SupplierId], [MakerId], [CategoryId], [Discount], [Stock], [Description], [Photo]) VALUES (20, N'4JR1HN', N'Шпатель', N'шт.', CAST(26.00 AS Decimal(12, 2)), 10, 10, 4, 6, 7, N'Шпатель малярный 100 мм с пластиковой ручкой', NULL)
+INSERT [dbo].[Products] ([Id], [Sku], [Name], [Unit], [Price], [SupplierId], [MakerId], [CategoryId], [Discount], [Stock], [Description], [Photo]) VALUES (21, N'Z3XFSP', N'Нож строительный', N'шт.', CAST(63.00 AS Decimal(12, 2)), 10, 10, 4, 8, 5, N'Нож строительный Hesler 18 мм с ломающимся лезвием пластиковый корпус', NULL)
+INSERT [dbo].[Products] ([Id], [Sku], [Name], [Unit], [Price], [SupplierId], [MakerId], [CategoryId], [Discount], [Stock], [Description], [Photo]) VALUES (22, N'I6MH89', N'Валик', N'шт.', CAST(326.00 AS Decimal(12, 2)), 12, 12, 4, 12, 3, N'Валик Wenzo Roma полиакрил 250 мм ворс 18 мм для красок грунтов и антисептиков на водной основе с рукояткой', NULL)
+INSERT [dbo].[Products] ([Id], [Sku], [Name], [Unit], [Price], [SupplierId], [MakerId], [CategoryId], [Discount], [Stock], [Description], [Photo]) VALUES (23, N'83M5ME', N'Кисть', N'шт.', CAST(122.00 AS Decimal(12, 2)), 11, 11, 4, 9, 26, N'Кисть плоская смешанная щетина 100х12 мм для красок и антисептиков на водной основе', NULL)
+INSERT [dbo].[Products] ([Id], [Sku], [Name], [Unit], [Price], [SupplierId], [MakerId], [CategoryId], [Discount], [Stock], [Description], [Photo]) VALUES (24, N'61PGH3', N'Очки защитные', N'шт.', CAST(184.00 AS Decimal(12, 2)), 13, 13, 5, 6, 25, N'Очки защитные Delta Plus KILIMANDJARO (KILIMGRIN) открытые с прозрачными линзами', NULL)
+INSERT [dbo].[Products] ([Id], [Sku], [Name], [Unit], [Price], [SupplierId], [MakerId], [CategoryId], [Discount], [Stock], [Description], [Photo]) VALUES (25, N'GN6ICZ', N'Каска защитная', N'шт.', CAST(154.00 AS Decimal(12, 2)), 14, 14, 5, 15, 8, N'Каска защитная Исток (КАС001О) оранжевая', NULL)
+INSERT [dbo].[Products] ([Id], [Sku], [Name], [Unit], [Price], [SupplierId], [MakerId], [CategoryId], [Discount], [Stock], [Description], [Photo]) VALUES (26, N'Z3LO0U', N'Очки защитные', N'шт.', CAST(228.00 AS Decimal(12, 2)), 15, 15, 5, 9, 11, N'Очки защитные Delta Plus RUIZ (RUIZ1VI) закрытые с прозрачными линзами', NULL)
+INSERT [dbo].[Products] ([Id], [Sku], [Name], [Unit], [Price], [SupplierId], [MakerId], [CategoryId], [Discount], [Stock], [Description], [Photo]) VALUES (27, N'QHNOKR', N'Маска защитная', N'шт.', CAST(251.00 AS Decimal(12, 2)), 14, 14, 5, 2, 22, N'Маска защитная Исток (ЩИТ001) ударопрочная и термостойкая', NULL)
+INSERT [dbo].[Products] ([Id], [Sku], [Name], [Unit], [Price], [SupplierId], [MakerId], [CategoryId], [Discount], [Stock], [Description], [Photo]) VALUES (28, N'EQ6RKO', N'Подшлемник', N'шт.', CAST(36.00 AS Decimal(12, 2)), 16, 16, 5, 17, 22, N'Подшлемник для каски одноразовый', NULL)
+INSERT [dbo].[Products] ([Id], [Sku], [Name], [Unit], [Price], [SupplierId], [MakerId], [CategoryId], [Discount], [Stock], [Description], [Photo]) VALUES (29, N'81F1WG', N'Каска защитная', N'шт.', CAST(1500.00 AS Decimal(12, 2)), 17, 17, 5, 2, 13, N'Каска защитная Delta Plus BASEBALL DIAMOND V UP (DIAM5UPBCFLBS) белая', NULL)
+INSERT [dbo].[Products] ([Id], [Sku], [Name], [Unit], [Price], [SupplierId], [MakerId], [CategoryId], [Discount], [Stock], [Description], [Photo]) VALUES (30, N'0YGHZ7', N'Очки защитные', N'шт.', CAST(700.00 AS Decimal(12, 2)), 16, 16, 5, 9, 36, N'Очки защитные Husqvarna Clear (5449638-01) открытые с прозрачными линзами', NULL)
+SET IDENTITY_INSERT [dbo].[Products] OFF
+GO
+SET IDENTITY_INSERT [dbo].[Statuses] ON
+INSERT [dbo].[Statuses] ([Id], [Name]) VALUES (2, N'В обработке')
+INSERT [dbo].[Statuses] ([Id], [Name]) VALUES (3, N'Готов к выдаче')
+INSERT [dbo].[Statuses] ([Id], [Name]) VALUES (4, N'Завершен')
+INSERT [dbo].[Statuses] ([Id], [Name]) VALUES (1, N'Новый')
+INSERT [dbo].[Statuses] ([Id], [Name]) VALUES (5, N'Отменён')
+SET IDENTITY_INSERT [dbo].[Statuses] OFF
+GO
+SET IDENTITY_INSERT [dbo].[Orders] ON
+INSERT [dbo].[Orders] ([Id], [UserId], [PointId], [Placed], [Delivery], [Code], [StatusId]) VALUES (1, 7, 1, CAST(N'2025-02-27' AS Date), CAST(N'2025-04-20' AS Date), 901, 4)
+INSERT [dbo].[Orders] ([Id], [UserId], [PointId], [Placed], [Delivery], [Code], [StatusId]) VALUES (2, 8, 11, CAST(N'2024-09-28' AS Date), CAST(N'2025-04-21' AS Date), 902, 4)
+INSERT [dbo].[Orders] ([Id], [UserId], [PointId], [Placed], [Delivery], [Code], [StatusId]) VALUES (3, 9, 2, CAST(N'2025-03-21' AS Date), CAST(N'2025-04-22' AS Date), 903, 4)
+INSERT [dbo].[Orders] ([Id], [UserId], [PointId], [Placed], [Delivery], [Code], [StatusId]) VALUES (4, 10, 11, CAST(N'2025-02-20' AS Date), CAST(N'2025-04-23' AS Date), 904, 4)
+INSERT [dbo].[Orders] ([Id], [UserId], [PointId], [Placed], [Delivery], [Code], [StatusId]) VALUES (5, 7, 2, CAST(N'2025-03-17' AS Date), CAST(N'2025-04-24' AS Date), 905, 4)
+INSERT [dbo].[Orders] ([Id], [UserId], [PointId], [Placed], [Delivery], [Code], [StatusId]) VALUES (6, 8, 15, CAST(N'2025-03-01' AS Date), CAST(N'2025-04-25' AS Date), 906, 4)
+INSERT [dbo].[Orders] ([Id], [UserId], [PointId], [Placed], [Delivery], [Code], [StatusId]) VALUES (7, 9, 3, CAST(N'2025-02-28' AS Date), CAST(N'2025-04-26' AS Date), 907, 4)
+INSERT [dbo].[Orders] ([Id], [UserId], [PointId], [Placed], [Delivery], [Code], [StatusId]) VALUES (8, 10, 19, CAST(N'2025-03-31' AS Date), CAST(N'2025-04-27' AS Date), 908, 1)
+INSERT [dbo].[Orders] ([Id], [UserId], [PointId], [Placed], [Delivery], [Code], [StatusId]) VALUES (9, 9, 5, CAST(N'2025-04-02' AS Date), CAST(N'2025-04-28' AS Date), 909, 1)
+INSERT [dbo].[Orders] ([Id], [UserId], [PointId], [Placed], [Delivery], [Code], [StatusId]) VALUES (10, 10, 19, CAST(N'2025-04-03' AS Date), CAST(N'2025-04-29' AS Date), 910, 1)
+SET IDENTITY_INSERT [dbo].[Orders] OFF
+GO
+INSERT [dbo].[Items] ([OrderId], [ProductId], [Quantity]) VALUES (1, 1, 2)
+INSERT [dbo].[Items] ([OrderId], [ProductId], [Quantity]) VALUES (1, 2, 2)
+INSERT [dbo].[Items] ([OrderId], [ProductId], [Quantity]) VALUES (2, 3, 1)
+INSERT [dbo].[Items] ([OrderId], [ProductId], [Quantity]) VALUES (2, 4, 1)
+INSERT [dbo].[Items] ([OrderId], [ProductId], [Quantity]) VALUES (3, 5, 10)
+INSERT [dbo].[Items] ([OrderId], [ProductId], [Quantity]) VALUES (3, 6, 10)
+INSERT [dbo].[Items] ([OrderId], [ProductId], [Quantity]) VALUES (4, 7, 5)
+INSERT [dbo].[Items] ([OrderId], [ProductId], [Quantity]) VALUES (4, 8, 4)
+INSERT [dbo].[Items] ([OrderId], [ProductId], [Quantity]) VALUES (5, 9, 2)
+INSERT [dbo].[Items] ([OrderId], [ProductId], [Quantity]) VALUES (5, 10, 2)
+INSERT [dbo].[Items] ([OrderId], [ProductId], [Quantity]) VALUES (6, 11, 1)
+INSERT [dbo].[Items] ([OrderId], [ProductId], [Quantity]) VALUES (6, 12, 1)
+INSERT [dbo].[Items] ([OrderId], [ProductId], [Quantity]) VALUES (7, 13, 10)
+INSERT [dbo].[Items] ([OrderId], [ProductId], [Quantity]) VALUES (7, 14, 10)
+INSERT [dbo].[Items] ([OrderId], [ProductId], [Quantity]) VALUES (8, 15, 5)
+INSERT [dbo].[Items] ([OrderId], [ProductId], [Quantity]) VALUES (8, 16, 4)
+INSERT [dbo].[Items] ([OrderId], [ProductId], [Quantity]) VALUES (9, 17, 5)
+INSERT [dbo].[Items] ([OrderId], [ProductId], [Quantity]) VALUES (9, 18, 1)
+INSERT [dbo].[Items] ([OrderId], [ProductId], [Quantity]) VALUES (10, 19, 5)
+INSERT [dbo].[Items] ([OrderId], [ProductId], [Quantity]) VALUES (10, 20, 5)
+GO
+ALTER TABLE [dbo].[Users]  WITH CHECK ADD FOREIGN KEY([RoleId])
+REFERENCES [dbo].[Roles] ([Id])
+GO
+ALTER TABLE [dbo].[Products]  WITH CHECK ADD FOREIGN KEY([CategoryId])
+REFERENCES [dbo].[Categories] ([Id])
+GO
+ALTER TABLE [dbo].[Products]  WITH CHECK ADD FOREIGN KEY([MakerId])
+REFERENCES [dbo].[Makers] ([Id])
+GO
+ALTER TABLE [dbo].[Products]  WITH CHECK ADD FOREIGN KEY([SupplierId])
+REFERENCES [dbo].[Suppliers] ([Id])
+GO
+ALTER TABLE [dbo].[Products]  WITH CHECK ADD CHECK  (([Discount]>=(0) AND [Discount]<=(100)))
+GO
+ALTER TABLE [dbo].[Products]  WITH CHECK ADD CHECK  (([Price]>=(0)))
+GO
+ALTER TABLE [dbo].[Products]  WITH CHECK ADD CHECK  (([Stock]>=(0)))
+GO
+ALTER TABLE [dbo].[Orders]  WITH CHECK ADD FOREIGN KEY([PointId])
+REFERENCES [dbo].[Points] ([Id])
+GO
+ALTER TABLE [dbo].[Orders]  WITH CHECK ADD FOREIGN KEY([StatusId])
+REFERENCES [dbo].[Statuses] ([Id])
+GO
+ALTER TABLE [dbo].[Orders]  WITH CHECK ADD FOREIGN KEY([UserId])
+REFERENCES [dbo].[Users] ([Id])
+GO
+ALTER TABLE [dbo].[Orders]  WITH CHECK ADD CHECK  (([Delivery]>=[Placed]))
+GO
+ALTER TABLE [dbo].[Items]  WITH CHECK ADD FOREIGN KEY([OrderId])
+REFERENCES [dbo].[Orders] ([Id])
+ON DELETE CASCADE
+GO
+ALTER TABLE [dbo].[Items]  WITH CHECK ADD FOREIGN KEY([ProductId])
+REFERENCES [dbo].[Products] ([Id])
+GO
+ALTER TABLE [dbo].[Items]  WITH CHECK ADD CHECK  (([Quantity]>(0)))
+GO
+USE [master]
+GO
+ALTER DATABASE [UP02Materials] SET READ_WRITE
+GO
